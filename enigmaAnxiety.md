@@ -94,7 +94,7 @@
 12. When done uploading, go to `File Manager` and `ENIGMA Data transfer` to see the files uploaded.  
 13. If needed, files can be deleted by clicking on the file name and choosing `Delete selected`  
 
-## Subcortical extraction  
+## Subcortical extraction and QA  
 
 This is a supplement to [`Instructions Freesurfer subcortical segmentation.doc`](https://github.com/PennBBL/enigmaAnxiety/blob/master/Instructions%20Freesurfer%20subcortical%20segmentation.doc) which has detailed steps.  
 
