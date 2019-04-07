@@ -2,37 +2,37 @@
 
 1. Generalized Anxiety Disorder (GAD; n=27) vs. TD (n=428)  
    1. Project focusing on cortical and subcortical volumes led by Danny Pine's group at NIH.  
-   2. Main contact: Hannah Zwiebel (hannah.zwiebel@nih.gov)  
-      1. Files we have sent:  
-         1. Raw images for n=428 typically developing youth:  
+      1. Main contact: Hannah Zwiebel (hannah.zwiebel@nih.gov)  
+      2. Files we have sent:  
+         1. Raw T1 images for n=428 typically developing youth:  
             `/data/jux/BBL/projects/enigmaAnxiety/raw/PNC_TD.tar.gz`  
-         2. Raw images for n=27 youth meeting screening criteria for GAD:  
+         2. Raw T1 images for n=27 youth meeting screening criteria for GAD:  
             `/data/jux/BBL/projects/enigmaAnxiety/raw/PNC_GAD.tar.gz`  
          3. Covariates file (demographics, etc) for GAD and TD:  
             `/data/jux/BBL/projects/enigmaAnxiety/covariates/PNC_n455_TD_GAD_covariates.csv`  
 
 2. Social Anxiety Disorder (SAD; n=328) vs. TD (n=428)  
    1. Project focusing on subcortical volumes.  
-   2. Main contacts: Nynke Groenewold at University of Cape Town (nynke.groenewold@uct.ac.za) and Janna Marie Bas-Hoogendam at Leiden University (j.m.hoogendam@fsw.leidenuniv.nl)  
-      1. Files we have sent:  
+      1. Main contacts: Nynke Groenewold at University of Cape Town (nynke.groenewold@uct.ac.za) and Janna Marie Bas-Hoogendam at Leiden University (j.m.hoogendam@fsw.leidenuniv.nl)  
+      2. Files we have sent:  
          1. LandRvolumes.csv, histograms, and SummaryStats.txt for n=428 typically developing youth:  
             `/data/jux/BBL/projects/enigmaAnxiety/figures/Td_QA/PNC_TD_LandRvolumes.tar.gz`  
          2. LandRvolumes.csv, histograms, and SummaryStats.txt for n=328 youth meeting screening criteria for SAD:  
             `/data/jux/BBL/projects/enigmaAnxiety/figures/Soc_QA/PNC_SAD_LandRvolumes.tar.gz`  
          3. Covariates file (demographics, etc) for SAD and TD:  
             `/data/jux/BBL/projects/enigmaAnxiety/covariates/PNC_n756_TD_SAD_covariates.csv`  
-    3. Project focusing on cortical volumes (not started yet)  
+   2. Project focusing on cortical volumes (not started yet)  
 
 4. Panic disorder (PD; n=14) vs. TD (n=428)  
    1. Project focusing on subcortical volumes.  
-   2. Main contacts: Moji Aghajani (m.aghajani@vumc.nl) and Dick Veltman at (d.veltman@ggzingeest.nl) at VU University Medical Center Amsterdam  
-      1. Files we have sent:  
+      1. Main contacts: Moji Aghajani (m.aghajani@vumc.nl) and Dick Veltman at (d.veltman@ggzingeest.nl) at VU University Medical Center Amsterdam  
+      2. Files we have sent:  
          1. None  
 
 4. Specific Phobia (n=426) vs. TD (n=428)  
    1. Project focusing on subcortical volumes.  
-   2. Main contacts: Kevin Hilbert at Humboldt University of Berlin (kevin.hilbert@hu-berlin.de)  
-      1. Files we have sent:  
+      1. Main contacts: Kevin Hilbert at Humboldt University of Berlin (kevin.hilbert@hu-berlin.de)  
+      2. Files we have sent:  
          1. New project inquiry Excel (number of subjects per anxiety group, etc.)  
             [`ENIGMA_ANX_overviewsites_final.xlsx`](https://github.com/PennBBL/enigmaAnxiety/blob/master/ENIGMA_ANX_overviewsites_final.xlsx)
 
@@ -54,7 +54,7 @@
 
 ## Creating covariates files  
 
-1. Use the script [`DataPrepWithCovariates.R`](https://github.com/PennBBL/enigmaAnxiety/blob/master/DataPrepWithCovariates.R) to prep the subject-level data for the ENIGMA-Anxiety projects, including creating covariates files with the consortium requested variable names.  
+1. Use the script [`DataPrepWithCovariates.R`](https://github.com/PennBBL/enigmaAnxiety/blob/master/DataPrepWithCovariates.R) to prep the subject-level data for the ENIGMA Anxiety projects, including creating covariates files with the consortium requested variable names.  
    1. This has been done for GAD and SAD.  
    2. For new projects, copy the GAD or SAD section near the end of the script and replace GAD or SAD with the relevant anxiety disorder.  
 2. The `DataPrepWithCovariates.R` script will:  
@@ -132,7 +132,7 @@ This is a supplement to [`Instructions Freesurfer subcortical segmentation.doc`]
 8. Create pngs for quality checking (step 7 in [`Instructions Freesurfer subcortical segmentation`](https://github.com/PennBBL/enigmaAnxiety/blob/master/Instructions%20Freesurfer%20subcortical%20segmentation.doc))  
    1. Run the script [`MakePngs.m`](https://github.com/PennBBL/enigmaAnxiety/blob/master/MakePngs.m) using the following procedure (otherwise, you will get errors about "crash dumps" because of too little memory)  
 ```
-      ssh -Y username  
+      ssh -Y {USERNAME}  
 ```  
 ```
       ssh -Y compute-0-0  
@@ -152,7 +152,7 @@ This is a supplement to [`Instructions Freesurfer subcortical segmentation.doc`]
 ```
       MakePngs  
 ```  
-NOTE: This creates 150 .png images for each subject in separate folders the `QC/` directory. The script `MakePngs.m` takes over 24 hours to run 1120 subjects.  
+NOTE: `MakePngs.m` creates multiple .png images for each subject in separate folders the `QC/` directory. It takes over 24 hours to run 1120 subjects.  
 
 Some helpful screen commands:  
 
@@ -175,7 +175,7 @@ Exit screen:
 ```
       ./make_subcortical_ENIGMA_QC_webpage.sh /data/jux/BBL/projects/enigmaAnxiety/QC  
 ```  
-To open the files:
+To open the files (you need a fast internet connection to open these large html files):
 ```
       ssh -Y compute-0-0  
 ```  
@@ -199,7 +199,7 @@ To open the files:
 11. Perform quality checks using the png images you created and exclude poor segmentations (step 9 in [`Instructions Freesurfer subcortical segmentation`](https://github.com/PennBBL/enigmaAnxiety/blob/master/Instructions%20Freesurfer%20subcortical%20segmentation.doc))  
     1. Open `LandRvolumes.csv` in Excel.  
     2. Open the outlier log `/data/jux/BBL/projects/enigmaAnxiety/figures/AllAnxTd/outliers.log` with a text editor (emacs, gedit, etc).  
-    3. Open the html webpage (created in step 6). Note: You need a fast internet connection to open these large html files.  
+    3. Open the html webpage (created in step 9). Note: You need a fast internet connection to open these large html files.  
     4. Review outliers for each brain region.  
        1. Use the `Find` tool in firefox to easily navigate to the desired subject number in the html.  
        2. If the segmentation is poor, exclude it (change the value to 'NA' in `LandRvolumes.csv`).  
@@ -219,7 +219,7 @@ To open the files:
 
 12. We only need to do quality checks for the AllAnxTd `LandRvolumes.csv` since it contains the data for all possible anxiety projects. Once this is done, use the script [`SubsetByDiag_afterQA.R`](https://github.com/PennBBL/enigmaAnxiety/blob/master/SubsetByDiag_afterQA.R) to subset the final QA'd `LandRvolumes.csv` by each group (panic, social anxiety, GAD, specific phobia, and TD).  
 
-13. Rerun the histograms and summary stats on the QA'ed `LandRvolumes.csv` for AllAnxTd and each group separately  
+13. Rerun the histograms and summary stats on the QA'd `LandRvolumes.csv` for AllAnxTd_QA and each group separately  
     1. Copy [`enigma_plots.R`](https://github.com/PennBBL/enigmaAnxiety/blob/master/enigma_plots.R) into `/data/jux/BBL/projects/enigmaAnxiety/figures/AllAnxTd_QA`  
     2. To run the script, cd to that folder and type:  
 ```
