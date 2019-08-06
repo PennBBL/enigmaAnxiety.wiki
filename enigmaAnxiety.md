@@ -29,7 +29,12 @@ Author: Antonia Kaczkurkin    |    Date: 04/7/2019
    1. Project focusing on subcortical volumes.  
       1. Main contacts: Moji Aghajani (m.aghajani@vumc.nl) and Dick Veltman at (d.veltman@ggzingeest.nl) at VU University Medical Center Amsterdam  
       2. Files we have sent:  
-         1. None  
+         1. LandRvolumes.csv, histograms, and SummaryStats.txt for n=428 typically developing youth:  
+            `/data/jux/BBL/projects/enigmaAnxiety/figures/Td_QA/PNC_TD_LandRvolumes.tar.gz`  
+         2. LandRvolumes.csv, histograms, and SummaryStats.txt for n=14 youth meeting screening criteria for SAD:  
+            `/data/jux/BBL/projects/enigmaAnxiety/figures/Pan_QA/PNC_PD_LandRvolumes.tar.gz`  
+         3. Covariates file (demographics, etc) for PD and TD:  
+            `/data/jux/BBL/projects/enigmaAnxiety/covariates/PNC_n442_TD_PD_covariates.csv`  
 
 4. Specific Phobia (n=426) vs. TD (n=428)  
    1. Project focusing on subcortical volumes.  
@@ -41,7 +46,7 @@ Author: Antonia Kaczkurkin    |    Date: 04/7/2019
             `/data/jux/BBL/projects/enigmaAnxiety/figures/Td_QA/PNC_TD_LandRvolumes.tar.gz`  
          3. LandRvolumes.csv, histograms, and SummaryStats.txt for n=426 youth meeting screening criteria for SPh:  
             `/data/jux/BBL/projects/enigmaAnxiety/figures/Sph_QA/PNC_SPH_LandRvolumes.tar.gz`  
-         4. Covariates file (demographics, etc) for SAD and TD:  
+         4. Covariates file (demographics, etc) for SPh and TD:  
             `/data/jux/BBL/projects/enigmaAnxiety/covariates/PNC_n854_TD_SPH_covariates.csv`  
 
 
