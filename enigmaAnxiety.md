@@ -36,7 +36,14 @@ Author: Antonia Kaczkurkin    |    Date: 04/7/2019
       1. Main contacts: Kevin Hilbert at Humboldt University of Berlin (kevin.hilbert@hu-berlin.de)  
       2. Files we have sent:  
          1. New project inquiry Excel (number of subjects per anxiety group, etc.)  
-            [`ENIGMA_ANX_overviewsites_final.xlsx`](https://github.com/PennBBL/enigmaAnxiety/blob/master/ENIGMA_ANX_overviewsites_final.xlsx)
+            [`ENIGMA_ANX_overviewsites_final.xlsx`] https://github.com/PennBBL/enigmaAnxiety/blob/master/ENIGMA_ANX_overviewsites_final.xlsx)
+         2. LandRvolumes.csv, histograms, and SummaryStats.txt for n=428 typically developing youth:  
+            `/data/jux/BBL/projects/enigmaAnxiety/figures/Td_QA/PNC_TD_LandRvolumes.tar.gz`  
+         3. LandRvolumes.csv, histograms, and SummaryStats.txt for n=426 youth meeting screening criteria for SPh:  
+            `/data/jux/BBL/projects/enigmaAnxiety/figures/Sph_QA/PNC_SPH_LandRvolumes.tar.gz`  
+         4. Covariates file (demographics, etc) for SAD and TD:  
+            `/data/jux/BBL/projects/enigmaAnxiety/covariates/PNC_n854_TD_SPH_covariates.csv`  
+
 
 ## New project inquiries  
 
