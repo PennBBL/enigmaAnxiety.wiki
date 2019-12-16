@@ -11,7 +11,10 @@ Author: Antonia Kaczkurkin    |    Date: 04/7/2019
          2. Raw T1 images for n=27 youth meeting screening criteria for GAD:  
             `/data/jux/BBL/projects/enigmaAnxiety/raw/PNC_GAD.tar.gz`  
          3. Covariates file (demographics, etc) for GAD and TD:  
-            `/data/jux/BBL/projects/enigmaAnxiety/covariates/PNC_n455_TD_GAD_covariates.csv`  
+            `/data/jux/BBL/projects/enigmaAnxiety/covariates/PNC_n455_TD_GAD_covariates.csv`
+         4. Subcortical data:
+         5. Cortical data:
+
 
 2. Social Anxiety Disorder (SAD; n=328) vs. TD (n=428)  
    1. Project focusing on subcortical volumes.  
