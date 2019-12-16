@@ -26,7 +26,8 @@ Author: Antonia Kaczkurkin    |    Date: 04/7/2019
             `/data/jux/BBL/projects/enigmaAnxiety/figures/Soc_QA/PNC_SAD_LandRvolumes.tar.gz`  
          3. Covariates file (demographics, etc) for SAD and TD:  
             `/data/jux/BBL/projects/enigmaAnxiety/covariates/PNC_n756_TD_SAD_covariates.csv`  
-   2. Project focusing on cortical volumes (not started yet)  
+   2. Project focusing on cortical volumes
+         1. We are not doing region-based QC. We will send our data and the QC outputs from their scripts.
 
 4. Panic disorder (PD; n=14) vs. TD (n=428)  
    1. Project focusing on subcortical volumes.  
