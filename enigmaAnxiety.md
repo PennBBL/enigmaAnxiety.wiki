@@ -273,3 +273,37 @@ To open the files (you need a fast internet connection to open these large html 
 ## Cortical data extraction
 This pipeline is adapted from the instructions: [Cortical instructions](https://github.com/PennBBL/enigmaAnxiety/tree/master/Cortical/201904_ENIGMA_ANXIETY_CORTICAL)
 
+1. `01_extract.sh`
+* * This script extracts all the ROI data based on this list of subjects: `/data/jux/BBL/projects/enigmaAnxiety/subjectData/AllAnxTd_bblids_scanids.csv`
+
+2. `02_QC.sh`
+* * This script runs `QC_PNG.m`, which generates a bunch of images in `/data/jux/BBL/projects/enigmaAnxiety/cortical_output/QC_cortical`
+* * Then it runs `ENIGMA_Cortical_QC_2.0/make_ENIGMA_QC_webpage.sh`, which combines all the images into a webpage.
+
+We are NOT manually QCing the data. We can skip this time consuming step :) . 
+
+3. `03_fsqc.sh`
+* * This is an irritating and slow step, but hopefully it will not need to be run again. It must be run from a machine that can use `tksurfer` graphics (i.e. not `chead`). It will open `tksurfer` twice for every subject and save images. The output lands in `/data/jux/BBL/projects/enigmaAnxiety/cortical_output/fsqcdir`.
+
+4. `04_ENIGMA_plots_summary_stats.sh`
+* * This is less of a script and more of a series of steps to execute.
+* * *  You can read the steps in `04_ENIGMA_plots_summary_stats.sh`
+* * The goal is to make histogram plots and summary statistics for all subjects, split by diagnosis.
+
+>  1. Open SubsetByDiagnosis.R and run the relevant code for the anxiety group
+
+>  2. Create the subgroup directory if it doesn't already exist here: /data/jux/BBL/projects/enigmaAnxiety/cortical_output
+>  2a. Also add a 'figures' directory to the subgroup directory
+
+>  3. Go to the subgroup/figures directory and link (or copy) the csv file that was created by the R script
+>  3a. The names should be "CorticalMeasuresENIGMA_ThickAvg.csv" and "CorticalMeasuresENIGMA_SurfAvg.csv"
+> > ### Example (from panic): 
+> > ### mkdir -p /data/jux/BBL/projects/enigmaAnxiety/cortical_output/Panic/figures
+> > ### cd /data/jux/BBL/projects/enigmaAnxiety/cortical_output/Panic/figures
+> > ### ln -s ../../CorticalMeasuresENIGMA_ThickAvg_Panic.csv CorticalMeasuresENIGMA_ThickAvg.csv
+> > ### ln -s ../../CorticalMeasuresENIGMA_SurfAvg_Panic.csv CorticalMeasuresENIGMA_SurfAvg.csv
+
+> # 4. Then run the following command from within the figures directory:
+> ## R --no-save --slave </data/jux/BBL/projects/enigmaAnxiety/scripts/Cortical/ENIGMA_CortexROI_plots.R
+
+> # This will generate a bunch of histogram figures.
