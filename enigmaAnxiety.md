@@ -271,3 +271,5 @@ To open the files (you need a fast internet connection to open these large html 
 
 
 ## Cortical data extraction
+This pipeline is adapted from the instructions: [Cortical instructions](https://github.com/PennBBL/enigmaAnxiety/tree/master/Cortical/201904_ENIGMA_ANXIETY_CORTICAL)
+
