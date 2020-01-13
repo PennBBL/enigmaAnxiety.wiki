@@ -1,6 +1,15 @@
 Author: Antonia Kaczkurkin    |    Date: 04/7/2019
+Cortical instructions added by Bart Larsen | Date: 01/13/2020
 
-## Current ENIGMA Anxiety projects  
+##### Table of Contents  
+[Current ENIGMA Anxiety projects ](#current)  
+[New project inquiries  ](#new)  
+[Creating covariates  ](#covariates)  
+[Zip subcortex files for transfer ](#zip)  
+[Subcortical extraction and QA](#subcortex)  
+[Cortical extraction and QA](#cortex)  
+
+# Current ENIGMA Anxiety projects  <a name="current"></a>
 
 1. Generalized Anxiety Disorder (GAD; n=27) vs. TD (n=428)  
    1. Project focusing on cortical and subcortical volumes led by Danny Pine's group at NIH.  
@@ -54,7 +63,7 @@ Author: Antonia Kaczkurkin    |    Date: 04/7/2019
             `/data/jux/BBL/projects/enigmaAnxiety/covariates/PNC_n854_TD_SPH_covariates.csv`  
 
 
-## New project inquiries  
+# New project inquiries <a name="new"></a> 
 
 1. New project inquiries typically come to the PIs and are forwarded to us (the postdocs). If an inquiry comes directly to you, you will need to get PI approval of our involvement from Ted and Raquel before proceeding.  
    1. There are usually 3 options for project involvement:  
@@ -70,7 +79,7 @@ Author: Antonia Kaczkurkin    |    Date: 04/7/2019
    1. An example excel that has been filled out: [`ENIGMA_ANX_overviewsites_final.xlsx`](https://github.com/PennBBL/enigmaAnxiety/blob/master/ENIGMA_ANX_overviewsites_final.xlsx)  
    2. Use the script [`NewInquiry.R`](https://github.com/PennBBL/enigmaAnxiety/blob/master/NewInquiry.R) to gather the information needed to fill out this excel.  
 
-## Creating covariates files  
+# Creating covariates files  <a name="covariates"></a>
 
 1. Use the script [`DataPrepWithCovariates.R`](https://github.com/PennBBL/enigmaAnxiety/blob/master/DataPrepWithCovariates.R) to prep the subject-level data for the ENIGMA Anxiety projects, including creating covariates files with the consortium requested variable names.  
    1. This has been done for GAD and SAD.  
@@ -85,7 +94,7 @@ Author: Antonia Kaczkurkin    |    Date: 04/7/2019
    7. Save the covariates file as a .csv file  
 3. NOTE: Comorbidity is okay across anxiety diagnoses (subjects can be in more than one anxiety category).  
 
-## Zip raw files for transfer  
+# Zip subcortex files for transfer  <a name="zip"></a>
 
 1. The script [`DataPrepWithCovariates.R`](https://github.com/PennBBL/enigmaAnxiety/blob/master/DataPrepWithCovariates.R) will create lists of bblids for zipping nifti files for transferring.
    1. This has been done for GAD and TD.  
@@ -94,7 +103,7 @@ Author: Antonia Kaczkurkin    |    Date: 04/7/2019
    1. Create a list of paths to each subject's data  
    2. Zip the files into a .tar.gz file  
 
-## Transfer files with Globus  
+## Transfer subcortex files with Globus  
 
 1. To transfer zipped raw data files, first be sure you have Ted and Raquel's approval.  
 2. Download a Globus Personal account to your laptop  
@@ -112,7 +121,7 @@ Author: Antonia Kaczkurkin    |    Date: 04/7/2019
 12. When done uploading, go to `File Manager` and `ENIGMA Data transfer` to see the files uploaded.  
 13. If needed, files can be deleted by clicking on the file name and choosing `Delete selected`  
 
-## Subcortical extraction and QA  
+# Subcortical extraction and QA  <a name="subcortex"></a>
 
 This is a supplement to [`Instructions Freesurfer subcortical segmentation.doc`](https://github.com/PennBBL/enigmaAnxiety/blob/master/Instructions%20Freesurfer%20subcortical%20segmentation.doc) which has detailed steps.  
 
@@ -267,28 +276,27 @@ To open the files (you need a fast internet connection to open these large html 
 ```
     tar -cvzf PNC_TD_LandRvolumes.tar.gz *.png SummaryStats.txt LandRvolumes.csv  
 ```  
+***
 
-
-
-## Cortical data extraction
+# Cortical data extraction <a name="cortex"></a>
 This pipeline is adapted from the instructions: [Cortical instructions](https://github.com/PennBBL/enigmaAnxiety/tree/master/Cortical/201904_ENIGMA_ANXIETY_CORTICAL)
 
 1. `01_extract.sh`
-* * This script extracts all the ROI data based on this list of subjects: `/data/jux/BBL/projects/enigmaAnxiety/subjectData/AllAnxTd_bblids_scanids.csv`
+* This script extracts all the ROI data based on this list of subjects: `/data/jux/BBL/projects/enigmaAnxiety/subjectData/AllAnxTd_bblids_scanids.csv`
 
 2. `02_QC.sh`
-* * This script runs `QC_PNG.m`, which generates a bunch of images in `/data/jux/BBL/projects/enigmaAnxiety/cortical_output/QC_cortical`
-* * Then it runs `ENIGMA_Cortical_QC_2.0/make_ENIGMA_QC_webpage.sh`, which combines all the images into a webpage.
+* This script runs `QC_PNG.m`, which generates a bunch of images in `/data/jux/BBL/projects/enigmaAnxiety/cortical_output/QC_cortical`
+* Then it runs `ENIGMA_Cortical_QC_2.0/make_ENIGMA_QC_webpage.sh`, which combines all the images into a webpage.
 
 We are NOT manually QCing the data. We can skip this time consuming step :) . 
 
 3. `03_fsqc.sh`
-* * This is an irritating and slow step, but hopefully it will not need to be run again. It must be run from a machine that can use `tksurfer` graphics (i.e. not `chead`). It will open `tksurfer` twice for every subject and save images. The output lands in `/data/jux/BBL/projects/enigmaAnxiety/cortical_output/fsqcdir`.
+* This is an irritating and slow step, but hopefully it will not need to be run again. It must be run from a machine that can use `tksurfer` graphics (i.e. not `chead`). It will open `tksurfer` twice for every subject and save images. The output lands in `/data/jux/BBL/projects/enigmaAnxiety/cortical_output/fsqcdir`.
 
 4. `04_ENIGMA_plots_summary_stats.sh`
-* * This is less of a script and more of a series of steps to execute.
-* * *  You can read the steps in `04_ENIGMA_plots_summary_stats.sh`
-* * The goal is to make histogram plots and summary statistics for all subjects, split by diagnosis.
+* This is less of a script and more of a series of steps to execute.
+  *  You can read the steps in `04_ENIGMA_plots_summary_stats.sh`
+* The goal is to make histogram plots and summary statistics for all subjects, split by diagnosis.
 
 >  1. Open SubsetByDiagnosis.R and run the relevant code for the anxiety group
 
