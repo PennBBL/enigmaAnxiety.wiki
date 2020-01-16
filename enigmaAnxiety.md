@@ -297,23 +297,24 @@ We are NOT manually QCing the data. We can skip this time consuming step :) .
 
 4. `04_ENIGMA_plots_summary_stats.sh`
 * This is less of a script and more of a series of steps to execute.
-  *  You can read the steps in `04_ENIGMA_plots_summary_stats.sh`
 * The goal is to make histogram plots and summary statistics for all subjects, split by diagnosis.
+*  You can read the steps in `04_ENIGMA_plots_summary_stats.sh`. They are also copied below
 
->  1. Open SubsetByDiagnosis.R and run the relevant code for the anxiety group
+  1. Open SubsetByDiagnosis.R and run the relevant code for the anxiety group
 
->  2. Create the subgroup directory if it doesn't already exist here: /data/jux/BBL/projects/enigmaAnxiety/cortical_output
->  2a. Also add a 'figures' directory to the subgroup directory
+  2. Create the subgroup directory if it doesn't already exist here: /data/jux/BBL/projects/enigmaAnxiety/cortical_output
+     2a. Also add a 'figures' directory to the subgroup directory
 
->  3. Go to the subgroup/figures directory and link (or copy) the csv file that was created by the R script
->  3a. The names should be "CorticalMeasuresENIGMA_ThickAvg.csv" and "CorticalMeasuresENIGMA_SurfAvg.csv"
-> >  Example (from panic): 
-> >  mkdir -p /data/jux/BBL/projects/enigmaAnxiety/cortical_output/Panic/figures
-> >  cd /data/jux/BBL/projects/enigmaAnxiety/cortical_output/Panic/figures
-> >  ln -s ../../CorticalMeasuresENIGMA_ThickAvg_Panic.csv CorticalMeasuresENIGMA_ThickAvg.csv
-> >  ln -s ../../CorticalMeasuresENIGMA_SurfAvg_Panic.csv CorticalMeasuresENIGMA_SurfAvg.csv
+  3. Go to the subgroup/figures directory and link (or copy) the csv file that was created by the R script   
+     * The names should be "CorticalMeasuresENIGMA_ThickAvg.csv" and "CorticalMeasuresENIGMA_SurfAvg.csv"
+*  Example (from panic): 
+``` 
+mkdir -p /data/jux/BBL/projects/enigmaAnxiety/cortical_output/Panic/figures . 
+  cd /data/jux/BBL/projects/enigmaAnxiety/cortical_output/Panic/figures . 
+  ln -s ../../CorticalMeasuresENIGMA_ThickAvg_Panic.csv CorticalMeasuresENIGMA_ThickAvg.csv 
+  ln -s ../../CorticalMeasuresENIGMA_SurfAvg_Panic.csv CorticalMeasuresENIGMA_SurfAvg.csv  
+```
+  4. Then run the following command from within the figures directory: 
+```  R --no-save --slave </data/jux/BBL/projects/enigmaAnxiety/scripts/Cortical/ENIGMA_CortexROI_plots.R ```
 
->  4. Then run the following command from within the figures directory:
->  R --no-save --slave </data/jux/BBL/projects/enigmaAnxiety/scripts/Cortical/ENIGMA_CortexROI_plots.R
-
-> This will generate a bunch of histogram figures.
+ This will generate a bunch of histogram figures.
