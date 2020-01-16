@@ -3,7 +3,7 @@ Antonia Kaczkurkin    |    Date: 04/7/2019      |     Subcortical instructions
   
 Bart Larsen           |    Date: 01/13/2020     |     Cortical instructions  
 
-##### Table of Contents  
+# Table of Contents  
 [Current ENIGMA Anxiety projects ](#current)  
 [New project inquiries  ](#new)  
 [Creating covariates  ](#covariates)  
