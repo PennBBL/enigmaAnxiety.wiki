@@ -309,8 +309,8 @@ We are NOT manually QCing the data. We can skip this time consuming step :) .
      * The names should be "CorticalMeasuresENIGMA_ThickAvg.csv" and "CorticalMeasuresENIGMA_SurfAvg.csv"
 *  Example (from panic): 
 ``` 
-mkdir -p /data/jux/BBL/projects/enigmaAnxiety/cortical_output/Panic/figures . 
-  cd /data/jux/BBL/projects/enigmaAnxiety/cortical_output/Panic/figures . 
+mkdir -p /data/jux/BBL/projects/enigmaAnxiety/cortical_output/Panic/figures  
+  cd /data/jux/BBL/projects/enigmaAnxiety/cortical_output/Panic/figures  
   ln -s ../../CorticalMeasuresENIGMA_ThickAvg_Panic.csv CorticalMeasuresENIGMA_ThickAvg.csv 
   ln -s ../../CorticalMeasuresENIGMA_SurfAvg_Panic.csv CorticalMeasuresENIGMA_SurfAvg.csv  
 ```
